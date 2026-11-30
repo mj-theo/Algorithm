@@ -1,34 +1,32 @@
-
-
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
-public class Main { // 구간 합 구하기
+public class Main {
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
         StringTokenizer st = new StringTokenizer(br.readLine());
-        int n = Integer.parseInt(st.nextToken());
-        int m = Integer.parseInt(st.nextToken());
-        int[] arr = new int[n];
+        int n =  Integer.parseInt(st.nextToken());
+        int m =  Integer.parseInt(st.nextToken());
         st = new StringTokenizer(br.readLine());
-        for (int i = 0; i < n; i++) {
+        int[] arr = new int[n+1];
+        for(int i = 1; i <= n; i++){
             arr[i] = Integer.parseInt(st.nextToken());
         }
-        // 합배열 만들기
-        int[] sum = new int[n+1];
-        for (int i = 1; i <= n; i++) {
-            sum[i] = arr[i - 1] + sum[i - 1];
+        int[] sumArr = new int[n+1];
+        for(int i = 1; i <= n; i++){
+            sumArr[i] = arr[i] + sumArr[i-1];
         }
-        // 구간합 구하기
-        for (int k = 0; k < m; k++) {
+        for(int i = 0; i < m; i++){
             st = new StringTokenizer(br.readLine());
-            int i = Integer.parseInt(st.nextToken());
-            int j = Integer.parseInt(st.nextToken());
-            bw.write(sum[j]-sum[i-1]+"\n");
+            int first = Integer.parseInt(st.nextToken());
+            int second = Integer.parseInt(st.nextToken());
+            if(first == second){
+                System.out.println(arr[first]);
+            }else{
+                System.out.println(sumArr[second]-sumArr[first-1]);
+            }
         }
-        bw.flush();
-        bw.close();
-        br.close();
     }
 }
