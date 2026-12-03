@@ -1,35 +1,36 @@
 import java.io.*;
 
-public class Main {
+public class Main{
+    static StringBuilder sb = new StringBuilder();
     static int N;
     public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        N = Integer.parseInt(br.readLine()); // 최대 자릿수
-
-        // 2,3,5,7 은 일의 자리에서의 소수이다.
-        dfs(2,1);
-        dfs(3,1);
-        dfs(5,1);
-        dfs(7,1);
-    }
-
-    static void dfs(int num,int jalitsu){
-        if(jalitsu == N){ // 자릿수랑 N이랑 같아지면
-            if(isPrime(num)){
-                System.out.println(num);
+        N = Integer.parseInt(br.readLine());
+        for(int i = 2;i<10;i++){
+            if(isPrime(i)){
+                dfs(1,i);
             }
         }
-
-        for (int i = 1; i <= 9; i+=2) { // 홀수만 뒤에 붙일 수 있다.
-            if(isPrime(10*num+i)){
-                dfs(10*num+i,jalitsu+1);
+        System.out.print(sb.toString());
+    }
+    
+    static void dfs(int jalitsu, int num){
+        if(jalitsu==N){
+            sb.append(num + "\n");
+            return;
+        }
+        for(int digit = 0;digit<10;digit++){
+            int n = (num*10)+digit;
+            if(isPrime(n)){
+                dfs(jalitsu+1,n);
             }
         }
     }
-
+    
     static boolean isPrime(int num){
-        for (int i = 2; i <= num/2; i++) {
-            if(num%i==0){ // 소수가 아니면
+        if(num<2) return false;
+        for(int i = 2;i<=num/i;i++){
+            if(num%i==0){
                 return false;
             }
         }
